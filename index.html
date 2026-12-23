@@ -1,81 +1,26 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="10K SQUATS">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>10K SQUATS</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="10K SQUATS"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>10K SQUATS</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--muted:#a3a3a3;--green:#32d583;--line:#303030}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
-main{max-width:520px;margin:0 auto}.hero{background:linear-gradient(145deg,#222,#111);border:1px solid #333;border-radius:24px;padding:24px;margin-top:12px}
-.kicker{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:800}.hero h1{font-size:32px;letter-spacing:1px;margin:8px 0 2px}.target{font-size:13px;color:var(--muted)}
-.big{font-size:48px;font-weight:800;letter-spacing:-2px;margin:18px 0 0;font-variant-numeric:tabular-nums}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#242424;border-radius:14px;padding:14px}.label{font-size:12px;color:var(--muted)}.value{font-size:24px;font-weight:750;margin-top:5px;font-variant-numeric:tabular-nums}
-.track{height:12px;background:#383838;border-radius:20px;overflow:hidden;margin:12px 0 7px}.fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:12px}
-input{width:100%;background:#101010;border:1px solid #444;color:white;border-radius:12px;padding:14px;font-size:18px;min-width:0}
-button{border:0;border-radius:12px;padding:14px 16px;background:var(--green);color:#062414;font-weight:800;font-size:15px;cursor:pointer}
-button.secondary{background:#303030;color:#fff}.controls{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:10px}
-.calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}.day{background:#292929;border:1px solid #383838;color:white;border-radius:12px;min-height:54px;padding:7px 2px;font-weight:700}.day small{display:block;color:#aaa;font-size:10px;margin-top:4px}.day.done{background:#123d2a;border-color:#1d754b;color:#8ff0ba}.day.selected{outline:2px solid var(--green)}
-.history{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.delete{background:transparent;color:#aaa;padding:6px 10px}.notice{font-size:12px;color:var(--muted);line-height:1.45}.success{text-align:center;padding:18px;color:var(--green);font-weight:800;font-size:20px}
-</style>
-</head>
-<body><main>
-<section class="hero">
- <div class="row"><div class="kicker">30-DAY PERSONAL CHALLENGE</div><div>🔥</div></div>
- <h1>10K SQUATS</h1><div class="target">ТВОЯ ЦЕЛЬ — 10 000 ПРИСЕДАНИЙ</div>
- <div class="big" id="total">0</div><div class="muted">ПРИСЕДАНИЙ ВЫПОЛНЕНО</div>
-</section>
-<section class="panel">
- <div class="stats">
-  <div class="stat"><div class="label">Выполнено</div><div class="value" id="done">0</div></div>
-  <div class="stat"><div class="label">Осталось</div><div class="value" id="left">10 000</div></div>
- </div>
- <div class="row" style="margin-top:17px"><b>Общий прогресс</b><b id="percent">0%</b></div>
- <div class="track"><div class="fill" id="fill"></div></div>
- <div class="muted" id="daysCount">0 из 30 дней отмечено</div>
-</section>
-<section class="panel">
- <div class="row"><b>Записать результат</b><span class="muted" id="selectedLabel">День 1</span></div>
- <div class="controls"><input id="amount" type="number" inputmode="numeric" min="1" step="1" value="334" aria-label="Количество приседаний"><button id="save">Записать</button></div>
- <div class="notice" style="margin-top:9px">Выбери день в календаре и укажи фактическое количество приседаний. Повторная запись за день заменит предыдущую.</div>
-</section>
-<section class="panel">
- <b>Календарь челленджа</b><div class="calendar" id="calendar"></div>
-</section>
-<section class="panel">
- <b>История</b><div id="history" class="muted" style="margin-top:10px">Пока нет записей.</div>
-</section>
-<div id="victory" class="panel success" hidden>🏆 ЧЕЛЛЕНДЖ ПРОЙДЕН!<div class="muted" style="margin-top:7px">10 000 приседаний — отличная работа!</div></div>
-<p class="notice" style="text-align:center;margin:18px 8px">Слушай своё тело: отдыхай при необходимости и не выполняй приседания через боль.</p>
-</main>
+:root{color-scheme:dark;--g:#32d583}*{box-sizing:border-box}body{margin:0;background:#101010;color:white;font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:env(safe-area-inset-top) 16px 30px}main{max-width:520px;margin:auto}.panel,.hero{background:#1b1b1b;border:1px solid #333;border-radius:20px;padding:17px;margin-top:14px}.hero{background:linear-gradient(145deg,#252525,#111);padding:24px}.k{color:var(--g);font-size:12px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:32px;margin:8px 0}.big{font-size:42px;font-weight:800;margin:14px 0 0}.muted,small{color:#aaa;font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#292929;padding:13px;border-radius:13px}.value{font-size:24px;font-weight:bold;margin-top:5px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.track{height:11px;background:#393939;border-radius:20px;overflow:hidden;margin:12px 0 7px}.fill{height:100%;background:var(--g);width:0}.schedule,.calendar{display:grid;gap:7px;margin-top:12px}.schedule-item{display:flex;justify-content:space-between;background:#292929;padding:12px;border-radius:12px}.schedule-item.selected{outline:2px solid var(--g)}.schedule-item.done{opacity:.65}.calendar{grid-template-columns:repeat(6,1fr)}button{border:0;border-radius:12px;padding:13px;background:var(--g);color:#062414;font-weight:bold;font-size:15px}.day{background:#292929;color:white;padding:8px 2px;min-height:52px}.day.done{background:#12452e;color:#a0f4c2}.day.partial{background:#493719;color:#ffd98a}.day.selected{outline:2px solid var(--g)}.day small{display:block;font-size:10px;margin-top:4px}input{min-width:0;width:100%;padding:13px;border-radius:12px;border:1px solid #555;background:#101010;color:white;font-size:18px}.controls{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.history{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #333}.del{background:transparent;color:#aaa;padding:5px}.note{font-size:12px;color:#aaa;line-height:1.5}.tag{color:var(--g);font-size:12px;font-weight:bold}
+</style></head><body><main>
+<section class="hero"><div class="k">30-DAY PERSONAL CHALLENGE 🔥</div><h1>10K SQUATS</h1><div class="muted">ТВОЯ ЦЕЛЬ — 10 000 ПРИСЕДАНИЙ</div><div class="big" id="total">0</div><div class="muted">ПРИСЕДАНИЙ ВЫПОЛНЕНО</div></section>
+<section class="panel"><div class="stats"><div class="stat"><div class="muted">Выполнено</div><div class="value" id="done">0</div></div><div class="stat"><div class="muted">Осталось</div><div class="value" id="left">10 000</div></div></div><div class="row" style="margin-top:15px"><b>Общий прогресс</b><b id="pct">0%</b></div><div class="track"><div class="fill" id="fill"></div></div><div class="muted" id="daysCount">0 из 30 дней</div></section>
+<section class="panel"><div class="row"><b>План на выбранный день</b><span class="tag" id="status">ПЛАН</span></div><div class="big" style="font-size:36px" id="target">200</div><div class="muted" id="daylabel">приседаний · День 1</div><div class="track"><div class="fill" id="dayfill"></div></div><div class="muted" id="daydone">Выполнено: 0 из 200</div></section>
+<section class="panel"><div class="row"><b>Записать результат</b><span class="muted" id="selected">День 1</span></div><div class="controls"><input id="amount" type="number" min="1" step="1" inputmode="numeric" value="200"><button id="save">Записать</button></div><p class="note">Выбери день в календаре или расписании. Запись за этот день можно заменить.</p></section>
+<section class="panel"><b>Расписание на 30 дней</b><div class="schedule" id="schedule"></div></section>
+<section class="panel"><b>Календарь</b><div class="calendar" id="calendar"></div></section>
+<section class="panel"><b>История</b><div id="history" class="muted" style="margin-top:10px">Пока нет записей.</div></section>
+<div class="panel" id="victory" hidden style="text-align:center;color:#32d583;font-weight:bold">🏆 ЧЕЛЛЕНДЖ ПРОЙДЕН! 10 000!</div>
+<p class="note" style="text-align:center">Отдыхай при необходимости и не выполняй приседания через боль.</p></main>
 <script>
-const KEY='tenk-squats-v1'; let state={selected:1,logs:{}};
-const $=id=>document.getElementById(id);
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.logs)state={...state,...x}}catch(e){}}
-function saveState(){localStorage.setItem(KEY,JSON.stringify(state))}
-function entries(){return Object.entries(state.logs).map(([day,count])=>({day:Number(day),count:Number(count)})).sort((a,b)=>a.day-b.day)}
-function render(){
- const list=entries(), total=list.reduce((s,x)=>s+x.count,0), pct=Math.min(100,total/100);
- $('total').textContent=total.toLocaleString('ru-RU');$('done').textContent=total.toLocaleString('ru-RU');
- $('left').textContent=Math.max(0,10000-total).toLocaleString('ru-RU');$('percent').textContent=pct.toFixed(1)+'%';
- $('fill').style.width=pct+'%';$('daysCount').textContent=list.length+' из 30 дней отмечено';
- $('selectedLabel').textContent='День '+state.selected;
- $('calendar').innerHTML='';
- for(let d=1;d<=30;d++){const b=document.createElement('button');b.className='day'+(state.logs[d]?' done':'')+(state.selected===d?' selected':'');b.innerHTML=`${d}<small>${state.logs[d]?Number(state.logs[d]).toLocaleString('ru-RU')+' шт.':'—'}</small>`;b.onclick=()=>{state.selected=d;$('amount').value=state.logs[d]||334;render()};$('calendar').appendChild(b)}
- $('history').innerHTML='';
- if(!list.length){$('history').textContent='Пока нет записей.'}else list.slice().reverse().forEach(x=>{const row=document.createElement('div');row.className='history';const span=document.createElement('span');span.textContent=`День ${x.day} — ${x.count.toLocaleString('ru-RU')} приседаний`;const del=document.createElement('button');del.className='delete';del.textContent='Удалить';del.onclick=()=>{delete state.logs[x.day];saveState();render()};row.append(span,del);$('history').appendChild(row)});
- $('victory').hidden=total<10000;
-}
-$('save').onclick=()=>{const n=Number($('amount').value);if(!Number.isInteger(n)||n<=0){alert('Введи целое число больше нуля.');return}state.logs[state.selected]=n;saveState();render();};
-load();render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body></html>
+const KEY='tenk-squats-v1', targets=Array.from({length:30},(_,i)=>[200,250,300,350,400,500][Math.floor(i/5)]);let state={selected:1,logs:{}};
+const $=id=>document.getElementById(id);try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.logs)state={...state,...saved}}catch(e){}
+const entries=()=>Object.entries(state.logs).map(([day,count])=>({day:+day,count:+count})).sort((a,b)=>a.day-b.day);
+function render(){const list=entries(),sum=list.reduce((s,x)=>s+x.count,0),d=state.selected,t=targets[d-1],actual=+(state.logs[d]||0);$('total').textContent=sum.toLocaleString('ru-RU');$('done').textContent=sum.toLocaleString('ru-RU');$('left').textContent=Math.max(0,10000-sum).toLocaleString('ru-RU');$('pct').textContent=Math.min(100,sum/100).toFixed(1)+'%';$('fill').style.width=Math.min(100,sum/100)+'%';$('daysCount').textContent=list.length+' из 30 дней отмечено';$('selected').textContent='День '+d;$('target').textContent=t;$('daylabel').textContent='приседаний · День '+d;$('dayfill').style.width=Math.min(100,actual/t*100)+'%';$('daydone').textContent=`Выполнено: ${actual} из ${t}`;$('status').textContent=actual>=t?'НОРМА ВЫПОЛНЕНА':actual?'В ПРОЦЕССЕ':'ПЛАН';
+$('schedule').innerHTML='';for(let n=1;n<=30;n++){let el=document.createElement('div');const completed=Number(state.logs[n]||0)>=targets[n-1];el.className='schedule-item'+(n===d?' selected':'')+(completed?' done':'');let l=document.createElement('span');l.innerHTML='<b>День '+n+'</b><br><small>'+(completed?'Норма выполнена ✓':Number(state.logs[n]||0)>0?'Выполнено: '+state.logs[n]+' из '+targets[n-1]:'Цель на день')+'</small>';let r=document.createElement('b');r.textContent=targets[n-1]+' раз';el.append(l,r);el.onclick=()=>select(n);$('schedule').append(el)}
+$('calendar').innerHTML='';for(let n=1;n<=30;n++){let b=document.createElement('button');const completed=Number(state.logs[n]||0)>=targets[n-1];const partial=Number(state.logs[n]||0)>0&&!completed;b.className='day'+(completed?' done':partial?' partial':'')+(n===d?' selected':'');b.innerHTML=n+'<small>'+targets[n-1]+' раз</small>';b.onclick=()=>select(n);$('calendar').append(b)}
+$('history').innerHTML='';if(!list.length)$('history').textContent='Пока нет записей.';else list.slice().reverse().forEach(x=>{let row=document.createElement('div');row.className='history';let span=document.createElement('span');span.textContent=`День ${x.day} — ${x.count} приседаний`;let del=document.createElement('button');del.className='del';del.textContent='Удалить';del.onclick=()=>{delete state.logs[x.day];persist()};row.append(span,del);$('history').append(row)});$('victory').hidden=sum<10000}
+function select(n){state.selected=n;$('amount').value=state.logs[n]||targets[n-1];render()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+$('save').onclick=()=>{let n=+$('amount').value;if(!Number.isInteger(n)||n<=0){alert('Введи целое число больше нуля');return}state.logs[state.selected]=n;persist()};$('amount').value=targets[state.selected-1];render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
